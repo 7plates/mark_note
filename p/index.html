@@ -11,10 +11,32 @@
         color: #10284d;
         font-family: "Avenir Next", Helvetica, sans-serif;
       }
+      html[lang="ar"] body {
+        font-family: "Geeza Pro", "Noto Naskh Arabic", "SF Arabic", "Avenir Next", Helvetica, sans-serif;
+      }
       header {
         background: #194ba6;
         color: #ffffff;
         padding: 36px 22px 28px;
+      }
+      .lang {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .lang button {
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: transparent;
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font: inherit;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .lang button[aria-pressed="true"] {
+        background: #ffffff;
+        color: #194ba6;
       }
       header p {
         max-width: 720px;
@@ -38,7 +60,7 @@
       p {
         margin: 0 0 12px;
         font-size: 17px;
-        line-height: 1.65;
+        line-height: 1.75;
       }
       ol {
         margin: 0;
@@ -49,9 +71,9 @@
         margin: 0 0 16px;
         padding: 14px 16px;
         background: #ffffff;
-        border-right: 6px solid #194ba6;
+        border-inline-end: 6px solid #194ba6;
         font-size: 17px;
-        line-height: 1.65;
+        line-height: 1.75;
       }
       strong {
         display: block;
@@ -60,108 +82,245 @@
       a {
         color: #194ba6;
       }
+      [hidden] {
+        display: none !important;
+      }
     </style>
   </head>
   <body>
     <header>
-      <h1>SevenPlates Privacy Policy</h1>
-      <p>Bundle ID com.sevenplates.weekly. The paths below follow the buttons on this iPhone. You agree to this policy by continuing into the app. You can withhold permission for the camera, photo library, microphone, or notifications.</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-set-lang="ar" aria-pressed="false">العربية</button>
+      </div>
+      <div class="copy" data-lang="en">
+        <h1>SevenPlates Privacy Policy</h1>
+        <p>Bundle ID com.sevenplates.weekly. The paths below follow the buttons on this iPhone. You agree to this policy by continuing into the app. You can withhold permission for the camera, photo library, microphone, or notifications.</p>
+      </div>
+      <div class="copy" data-lang="ar" hidden>
+        <h1>سياسة خصوصية SevenPlates</h1>
+        <p>معرّف الحزمة <span dir="ltr">com.sevenplates.weekly</span>. المسارات أدناه تتبع الأزرار على هذا الـ <span dir="ltr">iPhone</span>. بمواصلة الدخول إلى التطبيق فإنك توافق على هذه السياسة. يمكنك رفض إذن الكاميرا أو مكتبة الصور أو الميكروفون أو الإشعارات.</p>
+      </div>
     </header>
     <main>
-      <h2>How to read a path</h2>
-      <p>Each item is Page, then the on-screen control, then the next page. Quoted words are the Arabic labels in the app. Meal names, list items, photos, voice recordings, drafts, and PDF files stay on this device. SevenPlates does not upload them. A third party does not receive them from this app unless you personally hand a PDF to another app from the system share sheet.</p>
-      <ol>
-        <li>
-          <strong>Launch screen, then Weekly Shopping (مشتريات الأسبوع).</strong>
-          This is the first page. It shows the selected week, the To Buy list (للشراء), and the Bought list (تم الشراء). Item names, quantities, and optional paid amounts already saved for that week are read from this device only.
-        </li>
-        <li>
-          <strong>Weekly Shopping, then the week dates, then Week Picker (اختيار الأسبوع).</strong>
-          You can also move with the previous-week and next-week controls. Return to This Week (العودة إلى هذا الأسبوع) selects the current week. Choosing a week only changes which stored list is visible. Older weeks remain on this device under their original dates.
-        </li>
-        <li>
-          <strong>Weekly Shopping, then To Buy (للشراء) or Bought (تم الشراء).</strong>
-          The control filters items stored on this device. Marking a card bought moves that item between the two lists on this device. Nothing is sent off the device.
-        </li>
-        <li>
-          <strong>Weekly Shopping, then Add Item (إضافة عنصر), then the item editor.</strong>
-          The plus control in the header takes the same path. You type a name and an optional quantity or paid amount. Choose Week Currency (اختيار عملة الأسبوع) sets the currency before an amount is saved. Save Item (حفظ العنصر) writes the item into the selected week on this device. Edit on a card uses Edit Item (تعديل العنصر). Delete Item (حذف العنصر) removes that item from this device after you confirm.
-        </li>
-        <li>
-          <strong>Weekly Shopping, then Create Plan (إنشاء خطة · ١٠ نقاط), then Create Shopping Plan (إنشاء خطة تسوق).</strong>
-          You choose meals, a frequency, how many people, and ingredients to skip. Add an Ingredient (أضف مكوّنًا) stores a skipped ingredient in the draft on this device. The gear control (الإعدادات) goes to Settings. Continue (متابعة · ١٠ نقاط) goes to Confirm Plan (تأكيد الخطة) and does not upload the draft.
-        </li>
-        <li>
-          <strong>Confirm Plan, then Create Plan (إنشاء خطة · ١٠ نقاط).</strong>
-          The page repeats the meals and counts you entered. Plan creation is not available in the current build, so this control stays on the page and does not send the draft anywhere. Buy Points (شراء نقاط) goes to the purchase page. No purchase starts on this page.
-        </li>
-        <li>
-          <strong>Weekly Shopping, then My Plans (خططي), then a saved plan date, then Shopping Plan (خطة التسوق).</strong>
-          The plan, its ingredients, and any edited quantities stay on this device. Edit Quantity (تعديل الكمية) changes one ingredient locally. The week control chooses which week receives the items. Add Selected to My List (إضافة المحدد إلى قائمتي) copies those ingredients into that week's shopping list on this device. If they were added before, the page asks before adding them again. Create a New Plan (إنشاء خطة جديدة · ١٠ نقاط) returns to Create Shopping Plan. Delete Plan (حذف الخطة) removes that saved plan from this device after you confirm.
-        </li>
-        <li>
-          <strong>My Plans, then Create Shopping Plan (إنشاء خطة تسوق).</strong>
-          This is the same plan editor as the path from Weekly Shopping. The draft stays on this device.
-        </li>
-        <li>
-          <strong>Weekly Shopping, then Meal Journal (سجل الوجبات).</strong>
-          The page lists meals saved for the selected day. Choose Another Date (اختيار تاريخ آخر), then Choose Date (اختيار التاريخ), changes the day. Cancel (إلغاء) leaves the date unchanged. Meal titles, notes, categories, photos, and audio stay on this device. Continue Draft (متابعة المسودة) returns to an unfinished meal when one exists. Play (تشغيل) plays a voice recording already stored with that meal.
-        </li>
-        <li>
-          <strong>Meal Journal, then Add Meal (إضافة وجبة), then the meal editor. Edit uses Edit Meal (تعديل الوجبة).</strong>
-          You type a meal name and a note, choose breakfast, lunch, or dinner, and optionally choose a food type. Save Meal (حفظ الوجبة) writes the meal on this device. Delete Meal (حذف الوجبة) removes it after you confirm. Close (إغلاق) asks whether to keep a draft. Save Draft (حفظ المسودة) stores the unfinished text, photo file, and audio file on this device. Discard drops that unsaved draft. Continue Editing returns to the editor.
-        </li>
-        <li>
-          <strong>Meal editor, then Camera (الكاميرا).</strong>
-          If camera permission is not determined, the system asks for camera access. If you allow it, the camera takes a photo and the app stores a JPEG on this device. If the camera is unavailable, the page says you can still choose a photo from the library. If you do not allow the camera, you can keep typing the meal. The photo does not leave the device.
-        </li>
-        <li>
-          <strong>Meal editor, then Photos (الصور), then the photo library page.</strong>
-          If photo library permission is not determined, the system asks for photo library access. If you allow it, you choose one photo. Edit Allowed Photos (تعديل الصور المسموح بها) uses the system limited-library control. Close Photos (إغلاق الصور) leaves without a new photo. The chosen photo is stored as a JPEG on this device. If you do not allow access, you can keep the written meal. Remove Photo (إزالة الصورة) deletes the attachment from the meal on this device.
-        </li>
-        <li>
-          <strong>Meal editor, then Save to Photos (حفظ إلى الصور).</strong>
-          The system asks for permission to add a photo to your library. If you allow it, the meal photo already stored in the app is written into the photo library on this device. If there is no photo yet, the page says to take or choose one first.
-        </li>
-        <li>
-          <strong>Meal editor, then Record / Stop (تسجيل / إيقاف).</strong>
-          If microphone permission is not determined, the system asks for microphone access. If you allow it, the control starts a voice recording and its label shows that recording is in progress. Tap again to stop. The audio file stays attached to the meal on this device. Listen (استماع) plays that file. Remove Recording (إزالة التسجيل) deletes it from the meal. If you do not allow the microphone, the page says you can continue with text. The voice recording is not sent to a third party.
-        </li>
-        <li>
-          <strong>Weekly Shopping, then Week Summary (ملخص الأسبوع).</strong>
-          The page reads meals and shopping items already stored for the selected week. The date control uses the same Week Picker. The gear control goes to Settings. Export Summary at No Charge (تصدير الملخص مجانًا) builds a PDF in the app exports folder on this device and goes to Week Summary Preview (معاينة ملخص الأسبوع).
-        </li>
-        <li>
-          <strong>Week Summary Preview, then Preview PDF (معاينة PDF).</strong>
-          The PDF stays on this device. Share or Save (مشاركة أو حفظ) presents the system share sheet. The file leaves the device only if you choose a destination there. SevenPlates does not choose that destination.
-        </li>
-        <li>
-          <strong>Weekly Shopping, Create Shopping Plan, or Week Summary, then Settings (الإعدادات).</strong>
-          Week Start (بداية الأسبوع), Calendar (التقويم), Digits (الأرقام), and Region Format (تنسيق المنطقة) are display preferences stored on this device. Changing them does not move existing lists or meals.
-        </li>
-        <li>
-          <strong>Settings, then Meal Logging Reminder (تذكير بتسجيل الوجبات), then Meal Reminder (تذكير الوجبات), then Turn On Reminder (تفعيل التذكير).</strong>
-          The first time SevenPlates opens, the system asks for notification permission. If you allow it, Turn On Reminder schedules a local reminder on this device. If you do not allow it, the page explains that you can keep logging meals without a reminder. Stop Reminder (إيقاف التذكير) removes that pending local reminder. Notification text stays on the device.
-        </li>
-        <li>
-          <strong>Settings, then Buy Points (شراء نقاط), then the purchase page. Confirm Plan, then Buy Points, uses the same page.</strong>
-          The page lists Starter Plate List, Four Week Plate List, Market Basket List, Pantry Plate Round, Month Table List, Season Stock List, Feast Reserve List, and Year Table List. Refresh Store Prices (تحديث أسعار المتجر) asks Apple for the current prices. A charge happens only after you choose a pack and confirm in Apple's purchase sheet. The current build does not grant a local balance. No account is created.
-        </li>
-        <li>
-          <strong>Settings, then Privacy Policy (سياسة الخصوصية).</strong>
-          The app leaves SevenPlates and shows https://7plates.github.io/mark_note/p/ in the browser. This is the only privacy document.
-        </li>
-        <li>
-          <strong>Settings, then Terms (الشروط).</strong>
-          The app leaves SevenPlates and shows https://7plates.github.io/mark_note/t/ in the browser. There is no separate support page.
-        </li>
-        <li>
-          <strong>Settings, then Erase Local Data (مسح البيانات المحلية), then confirm.</strong>
-          This deletes shopping items, meals, photos, audio recordings, drafts, and PDF files from this device. They cannot be restored from SevenPlates. The action does not delete an App Store purchase record held by Apple.
-        </li>
-      </ol>
-      <h2>Contact</h2>
-      <p>Questions about this policy: sevenplates.weekly@gmail.com.</p>
+      <div class="copy" data-lang="en">
+        <h2>How to read a path</h2>
+        <p>Each item is Page, then the on-screen control, then the next page. Quoted words are the Arabic labels in the app. Meal names, list items, photos, voice recordings, drafts, and PDF files stay on this device. SevenPlates does not upload them. A third party does not receive them from this app unless you personally hand a PDF to another app from the system share sheet.</p>
+        <ol>
+          <li>
+            <strong>Launch screen, then Weekly Shopping (مشتريات الأسبوع).</strong>
+            This is the first page. It shows the selected week, the To Buy list (للشراء), and the Bought list (تم الشراء). Item names, quantities, and optional paid amounts already saved for that week are read from this device only.
+          </li>
+          <li>
+            <strong>Weekly Shopping, then the week dates, then Week Picker (اختيار الأسبوع).</strong>
+            You can also move with the previous-week and next-week controls. Return to This Week (العودة إلى هذا الأسبوع) selects the current week. Choosing a week only changes which stored list is visible. Older weeks remain on this device under their original dates.
+          </li>
+          <li>
+            <strong>Weekly Shopping, then To Buy (للشراء) or Bought (تم الشراء).</strong>
+            The control filters items stored on this device. Marking a card bought moves that item between the two lists on this device. Nothing is sent off the device.
+          </li>
+          <li>
+            <strong>Weekly Shopping, then Add Item (إضافة عنصر), then the item editor.</strong>
+            The plus control in the header takes the same path. You type a name and an optional quantity or paid amount. Choose Week Currency (اختيار عملة الأسبوع) sets the currency before an amount is saved. Save Item (حفظ العنصر) writes the item into the selected week on this device. Edit on a card uses Edit Item (تعديل العنصر). Delete Item (حذف العنصر) removes that item from this device after you confirm.
+          </li>
+          <li>
+            <strong>Weekly Shopping, then Create Plan (إنشاء خطة · ١٠ نقاط), then Create Shopping Plan (إنشاء خطة تسوق).</strong>
+            You choose meals, a frequency, how many people, and ingredients to skip. Add an Ingredient (أضف مكوّنًا) stores a skipped ingredient in the draft on this device. The gear control (الإعدادات) goes to Settings. Continue (متابعة · ١٠ نقاط) goes to Confirm Plan (تأكيد الخطة) and does not upload the draft.
+          </li>
+          <li>
+            <strong>Confirm Plan, then Create Plan (إنشاء خطة · ١٠ نقاط).</strong>
+            The page repeats the meals and counts you entered. Plan creation is not available in the current build, so this control stays on the page and does not send the draft anywhere. Buy Points (شراء نقاط) goes to the purchase page. No purchase starts on this page.
+          </li>
+          <li>
+            <strong>Weekly Shopping, then My Plans (خططي), then a saved plan date, then Shopping Plan (خطة التسوق).</strong>
+            The plan, its ingredients, and any edited quantities stay on this device. Edit Quantity (تعديل الكمية) changes one ingredient locally. The week control chooses which week receives the items. Add Selected to My List (إضافة المحدد إلى قائمتي) copies those ingredients into that week's shopping list on this device. If they were added before, the page asks before adding them again. Create a New Plan (إنشاء خطة جديدة · ١٠ نقاط) returns to Create Shopping Plan. Delete Plan (حذف الخطة) removes that saved plan from this device after you confirm.
+          </li>
+          <li>
+            <strong>My Plans, then Create Shopping Plan (إنشاء خطة تسوق).</strong>
+            This is the same plan editor as the path from Weekly Shopping. The draft stays on this device.
+          </li>
+          <li>
+            <strong>Weekly Shopping, then Meal Journal (سجل الوجبات).</strong>
+            The page lists meals saved for the selected day. Choose Another Date (اختيار تاريخ آخر), then Choose Date (اختيار التاريخ), changes the day. Cancel (إلغاء) leaves the date unchanged. Meal titles, notes, categories, photos, and audio stay on this device. Continue Draft (متابعة المسودة) returns to an unfinished meal when one exists. Play (تشغيل) plays a voice recording already stored with that meal.
+          </li>
+          <li>
+            <strong>Meal Journal, then Add Meal (إضافة وجبة), then the meal editor. Edit uses Edit Meal (تعديل الوجبة).</strong>
+            You type a meal name and a note, choose breakfast, lunch, or dinner, and optionally choose a food type. Save Meal (حفظ الوجبة) writes the meal on this device. Delete Meal (حذف الوجبة) removes it after you confirm. Close (إغلاق) asks whether to keep a draft. Save Draft (حفظ المسودة) stores the unfinished text, photo file, and audio file on this device. Discard drops that unsaved draft. Continue Editing returns to the editor.
+          </li>
+          <li>
+            <strong>Meal editor, then Camera (الكاميرا).</strong>
+            If camera permission is not determined, the system asks for camera access. If you allow it, the camera takes a photo and the app stores a JPEG on this device. If the camera is unavailable, the page says you can still choose a photo from the library. If you do not allow the camera, you can keep typing the meal. The photo does not leave the device.
+          </li>
+          <li>
+            <strong>Meal editor, then Photos (الصور), then the photo library page.</strong>
+            If photo library permission is not determined, the system asks for photo library access. If you allow it, you choose one photo. Edit Allowed Photos (تعديل الصور المسموح بها) uses the system limited-library control. Close Photos (إغلاق الصور) leaves without a new photo. The chosen photo is stored as a JPEG on this device. If you do not allow access, you can keep the written meal. Remove Photo (إزالة الصورة) deletes the attachment from the meal on this device.
+          </li>
+          <li>
+            <strong>Meal editor, then Save to Photos (حفظ إلى الصور).</strong>
+            The system asks for permission to add a photo to your library. If you allow it, the meal photo already stored in the app is written into the photo library on this device. If there is no photo yet, the page says to take or choose one first.
+          </li>
+          <li>
+            <strong>Meal editor, then Record / Stop (تسجيل / إيقاف).</strong>
+            If microphone permission is not determined, the system asks for microphone access. If you allow it, the control starts a voice recording and its label shows that recording is in progress. Tap again to stop. The audio file stays attached to the meal on this device. Listen (استماع) plays that file. Remove Recording (إزالة التسجيل) deletes it from the meal. If you do not allow the microphone, the page says you can continue with text. The voice recording is not sent to a third party.
+          </li>
+          <li>
+            <strong>Weekly Shopping, then Week Summary (ملخص الأسبوع).</strong>
+            The page reads meals and shopping items already stored for the selected week. The date control uses the same Week Picker. The gear control goes to Settings. Export Summary at No Charge (تصدير الملخص مجانًا) builds a PDF in the app exports folder on this device and goes to Week Summary Preview (معاينة ملخص الأسبوع).
+          </li>
+          <li>
+            <strong>Week Summary Preview, then Preview PDF (معاينة PDF).</strong>
+            The PDF stays on this device. Share or Save (مشاركة أو حفظ) presents the system share sheet. The file leaves the device only if you choose a destination there. SevenPlates does not choose that destination.
+          </li>
+          <li>
+            <strong>Weekly Shopping, Create Shopping Plan, or Week Summary, then Settings (الإعدادات).</strong>
+            Week Start (بداية الأسبوع), Calendar (التقويم), Digits (الأرقام), and Region Format (تنسيق المنطقة) are display preferences stored on this device. Changing them does not move existing lists or meals.
+          </li>
+          <li>
+            <strong>Settings, then Meal Logging Reminder (تذكير بتسجيل الوجبات), then Meal Reminder (تذكير الوجبات), then Turn On Reminder (تفعيل التذكير).</strong>
+            The first time SevenPlates opens, the system asks for notification permission. If you allow it, Turn On Reminder schedules a local reminder on this device. If you do not allow it, the page explains that you can keep logging meals without a reminder. Stop Reminder (إيقاف التذكير) removes that pending local reminder. Notification text stays on the device.
+          </li>
+          <li>
+            <strong>Settings, then Buy Points (شراء نقاط), then the purchase page. Confirm Plan, then Buy Points, uses the same page.</strong>
+            The page lists Starter Plate List, Four Week Plate List, Market Basket List, Pantry Plate Round, Month Table List, Season Stock List, Feast Reserve List, and Year Table List. Refresh Store Prices (تحديث أسعار المتجر) asks Apple for the current prices. A charge happens only after you choose a pack and confirm in Apple's purchase sheet. The current build does not grant a local balance. No account is created.
+          </li>
+          <li>
+            <strong>Settings, then Privacy Policy (سياسة الخصوصية).</strong>
+            The app leaves SevenPlates and shows https://7plates.github.io/mark_note/p/ in the browser. This is the only privacy document.
+          </li>
+          <li>
+            <strong>Settings, then Terms (الشروط).</strong>
+            The app leaves SevenPlates and shows https://7plates.github.io/mark_note/t/ in the browser. There is no separate support page.
+          </li>
+          <li>
+            <strong>Settings, then Erase Local Data (مسح البيانات المحلية), then confirm.</strong>
+            This deletes shopping items, meals, photos, audio recordings, drafts, and PDF files from this device. They cannot be restored from SevenPlates. The action does not delete an App Store purchase record held by Apple.
+          </li>
+        </ol>
+        <h2>Contact</h2>
+        <p>Questions about this policy: sevenplates.weekly@gmail.com.</p>
+      </div>
+      <div class="copy" data-lang="ar" hidden>
+        <h2>كيف تُقرأ المسارات</h2>
+        <p>كل بند هو الصفحة، ثم عنصر التحكم الظاهر على الشاشة، ثم الصفحة التالية. الكلمات بين علامتي الاقتباس هي التسميات العربية في التطبيق. تبقى أسماء الوجبات وعناصر القائمة والصور والتسجيلات الصوتية والمسودات وملفات <span dir="ltr">PDF</span> على هذا الجهاز. لا يرفعها <span dir="ltr">SevenPlates</span>. ولا يتلقاها طرف ثالث من هذا التطبيق إلا إذا سلّمت ملف <span dir="ltr">PDF</span> بنفسك إلى تطبيق آخر من ورقة المشاركة في النظام.</p>
+        <ol>
+          <li>
+            <strong>شاشة الإطلاق، ثم التسوق الأسبوعي (مشتريات الأسبوع).</strong>
+            هذه هي الصفحة الأولى. تعرض الأسبوع المحدد وقائمة للشراء (للشراء) وقائمة تم الشراء (تم الشراء). تُقرأ أسماء العناصر والكميات والمبالغ المدفوعة الاختيارية المحفوظة لذلك الأسبوع من هذا الجهاز فقط.
+          </li>
+          <li>
+            <strong>التسوق الأسبوعي، ثم تواريخ الأسبوع، ثم اختيار الأسبوع (اختيار الأسبوع).</strong>
+            يمكنك أيضًا الانتقال بعنصري الأسبوع السابق والأسبوع التالي. العودة إلى هذا الأسبوع (العودة إلى هذا الأسبوع) تحدد الأسبوع الحالي. اختيار أسبوع يغيّر فقط القائمة المخزّنة الظاهرة. تبقى الأسابيع الأقدم على هذا الجهاز بتواريخها الأصلية.
+          </li>
+          <li>
+            <strong>التسوق الأسبوعي، ثم للشراء (للشراء) أو تم الشراء (تم الشراء).</strong>
+            يصفّي عنصر التحكم العناصر المخزّنة على هذا الجهاز. تعليم البطاقة بأنها اشتريت ينقل ذلك العنصر بين القائمتين على هذا الجهاز. لا يُرسل شيء خارج الجهاز.
+          </li>
+          <li>
+            <strong>التسوق الأسبوعي، ثم إضافة عنصر (إضافة عنصر)، ثم محرّر العنصر.</strong>
+            زر الإضافة في الرأس يتبع المسار نفسه. تكتب اسمًا وكمية أو مبلغًا مدفوعًا اختياريًا. اختيار عملة الأسبوع (اختيار عملة الأسبوع) يضبط العملة قبل حفظ المبلغ. حفظ العنصر (حفظ العنصر) يكتب العنصر في الأسبوع المحدد على هذا الجهاز. التعديل من البطاقة يستخدم تعديل العنصر (تعديل العنصر). حذف العنصر (حذف العنصر) يزيل ذلك العنصر من هذا الجهاز بعد التأكيد.
+          </li>
+          <li>
+            <strong>التسوق الأسبوعي، ثم إنشاء خطة (إنشاء خطة · ١٠ نقاط)، ثم إنشاء خطة تسوق (إنشاء خطة تسوق).</strong>
+            تختار الوجبات والتكرار وعدد الأشخاص والمكوّنات التي تريد تخطيها. أضف مكوّنًا (أضف مكوّنًا) يخزّن المكوّن المتخطى في المسودة على هذا الجهاز. زر الترس (الإعدادات) ينتقل إلى الإعدادات. متابعة (متابعة · ١٠ نقاط) تنتقل إلى تأكيد الخطة (تأكيد الخطة) ولا ترفع المسودة.
+          </li>
+          <li>
+            <strong>تأكيد الخطة، ثم إنشاء خطة (إنشاء خطة · ١٠ نقاط).</strong>
+            تعيد الصفحة عرض الوجبات والأعداد التي أدخلتها. إنشاء الخطة غير متاح في الإصدار الحالي، لذلك يبقى هذا العنصر في الصفحة ولا يرسل المسودة إلى أي مكان. شراء نقاط (شراء نقاط) ينتقل إلى صفحة الشراء. لا يبدأ أي شراء في هذه الصفحة.
+          </li>
+          <li>
+            <strong>التسوق الأسبوعي، ثم خططي (خططي)، ثم تاريخ خطة محفوظة، ثم خطة التسوق (خطة التسوق).</strong>
+            تبقى الخطة ومكوّناتها وأي كميات معدّلة على هذا الجهاز. تعديل الكمية (تعديل الكمية) يغيّر مكوّنًا واحدًا محليًا. عنصر الأسبوع يختار الأسبوع الذي يستلم العناصر. إضافة المحدد إلى قائمتي (إضافة المحدد إلى قائمتي) ينسخ تلك المكوّنات إلى قائمة تسوق ذلك الأسبوع على هذا الجهاز. إذا أُضيفت من قبل، تسأل الصفحة قبل إضافتها مرة أخرى. إنشاء خطة جديدة (إنشاء خطة جديدة · ١٠ نقاط) يعود إلى إنشاء خطة تسوق. حذف الخطة (حذف الخطة) يزيل تلك الخطة المحفوظة من هذا الجهاز بعد التأكيد.
+          </li>
+          <li>
+            <strong>خططي، ثم إنشاء خطة تسوق (إنشاء خطة تسوق).</strong>
+            هذا هو محرّر الخطة نفسه الذي يُفتح من التسوق الأسبوعي. تبقى المسودة على هذا الجهاز.
+          </li>
+          <li>
+            <strong>التسوق الأسبوعي، ثم سجل الوجبات (سجل الوجبات).</strong>
+            تعرض الصفحة الوجبات المحفوظة لليوم المحدد. اختيار تاريخ آخر (اختيار تاريخ آخر)، ثم اختيار التاريخ (اختيار التاريخ)، يغيّر اليوم. إلغاء (إلغاء) يترك التاريخ دون تغيير. تبقى عناوين الوجبات والملاحظات والفئات والصور والصوت على هذا الجهاز. متابعة المسودة (متابعة المسودة) تعود إلى وجبة غير مكتملة إن وُجدت. تشغيل (تشغيل) يشغّل تسجيلًا صوتيًا مخزّنًا مع تلك الوجبة.
+          </li>
+          <li>
+            <strong>سجل الوجبات، ثم إضافة وجبة (إضافة وجبة)، ثم محرّر الوجبة. التعديل يستخدم تعديل الوجبة (تعديل الوجبة).</strong>
+            تكتب اسم الوجبة وملاحظة، وتختار الفطور أو الغداء أو العشاء، ويمكنك اختيار نوع الطعام. حفظ الوجبة (حفظ الوجبة) يكتب الوجبة على هذا الجهاز. حذف الوجبة (حذف الوجبة) يزيلها بعد التأكيد. إغلاق (إغلاق) يسأل إن كنت تريد الإبقاء على مسودة. حفظ المسودة (حفظ المسودة) يخزّن النص غير المكتمل وملف الصورة وملف الصوت على هذا الجهاز. التجاهل يسقط تلك المسودة غير المحفوظة. متابعة التحرير يعود إلى المحرّر.
+          </li>
+          <li>
+            <strong>محرّر الوجبة، ثم الكاميرا (الكاميرا).</strong>
+            إذا لم يُحدَّد إذن الكاميرا، يطلب النظام الوصول إلى الكاميرا. إذا سمحت، تلتقط الكاميرا صورة ويخزّن التطبيق ملف JPEG على هذا الجهاز. إذا كانت الكاميرا غير متاحة، تقول الصفحة إنه لا يزال بإمكانك اختيار صورة من المكتبة. إذا لم تسمح بالكاميرا، يمكنك متابعة كتابة الوجبة. لا تغادر الصورة الجهاز.
+          </li>
+          <li>
+            <strong>محرّر الوجبة، ثم الصور (الصور)، ثم صفحة مكتبة الصور.</strong>
+            إذا لم يُحدَّد إذن مكتبة الصور، يطلب النظام الوصول إلى مكتبة الصور. إذا سمحت، تختار صورة واحدة. تعديل الصور المسموح بها (تعديل الصور المسموح بها) يستخدم عنصر التحكم في المكتبة المحدودة في النظام. إغلاق الصور (إغلاق الصور) يغادر دون صورة جديدة. تُخزَّن الصورة المختارة كملف JPEG على هذا الجهاز. إذا لم تسمح بالوصول، يمكنك الإبقاء على الوجبة المكتوبة. إزالة الصورة (إزالة الصورة) تحذف المرفق من الوجبة على هذا الجهاز.
+          </li>
+          <li>
+            <strong>محرّر الوجبة، ثم حفظ إلى الصور (حفظ إلى الصور).</strong>
+            يطلب النظام إذن إضافة صورة إلى مكتبتك. إذا سمحت، تُكتب صورة الوجبة المخزّنة أصلًا في التطبيق إلى مكتبة الصور على هذا الجهاز. إذا لم تكن هناك صورة بعد، تقول الصفحة أن تلتقط صورة أو تختار واحدة أولًا.
+          </li>
+          <li>
+            <strong>محرّر الوجبة، ثم تسجيل / إيقاف (تسجيل / إيقاف).</strong>
+            إذا لم يُحدَّد إذن الميكروفون، يطلب النظام الوصول إلى الميكروفون. إذا سمحت، يبدأ عنصر التحكم تسجيلًا صوتيًا ويُظهر العنوان أن التسجيل جارٍ. اضغط مرة أخرى للإيقاف. يبقى ملف الصوت مرفقًا بالوجبة على هذا الجهاز. استماع (استماع) يشغّل ذلك الملف. إزالة التسجيل (إزالة التسجيل) تحذفه من الوجبة. إذا لم تسمح بالميكروفون، تقول الصفحة إنه يمكنك المتابعة بالنص. لا يُرسل التسجيل الصوتي إلى طرف ثالث.
+          </li>
+          <li>
+            <strong>التسوق الأسبوعي، ثم ملخص الأسبوع (ملخص الأسبوع).</strong>
+            تقرأ الصفحة الوجبات وعناصر التسوق المخزّنة أصلًا للأسبوع المحدد. عنصر التاريخ يستخدم اختيار الأسبوع نفسه. زر الترس ينتقل إلى الإعدادات. تصدير الملخص مجانًا (تصدير الملخص مجانًا) ينشئ ملف PDF في مجلد التصدير الخاص بالتطبيق على هذا الجهاز وينتقل إلى معاينة ملخص الأسبوع (معاينة ملخص الأسبوع).
+          </li>
+          <li>
+            <strong>معاينة ملخص الأسبوع، ثم معاينة PDF (معاينة PDF).</strong>
+            يبقى ملف PDF على هذا الجهاز. مشاركة أو حفظ (مشاركة أو حفظ) يعرض ورقة المشاركة في النظام. يغادر الملف الجهاز فقط إذا اخترت وجهة هناك. لا يختار SevenPlates تلك الوجهة.
+          </li>
+          <li>
+            <strong>التسوق الأسبوعي أو إنشاء خطة تسوق أو ملخص الأسبوع، ثم الإعدادات (الإعدادات).</strong>
+            بداية الأسبوع (بداية الأسبوع) والتقويم (التقويم) والأرقام (الأرقام) وتنسيق المنطقة (تنسيق المنطقة) هي تفضيلات عرض مخزّنة على هذا الجهاز. تغييرها لا ينقل القوائم أو الوجبات الموجودة.
+          </li>
+          <li>
+            <strong>الإعدادات، ثم تذكير بتسجيل الوجبات (تذكير بتسجيل الوجبات)، ثم تذكير الوجبات (تذكير الوجبات)، ثم تفعيل التذكير (تفعيل التذكير).</strong>
+            في أول مرة يُفتح فيها SevenPlates، يطلب النظام إذن الإشعارات. إذا سمحت، يجدول تفعيل التذكير تذكيرًا محليًا على هذا الجهاز. إذا لم تسمح، توضح الصفحة أنه يمكنك متابعة تسجيل الوجبات دون تذكير. إيقاف التذكير (إيقاف التذكير) يزيل ذلك التذكير المحلي المعلّق. يبقى نص الإشعار على الجهاز.
+          </li>
+          <li>
+            <strong>الإعدادات، ثم شراء نقاط (شراء نقاط)، ثم صفحة الشراء. تأكيد الخطة ثم شراء نقاط يستخدم الصفحة نفسها.</strong>
+            تعرض الصفحة قائمة الأطباق الأولى، وقائمة أربعة أسابيع، وقائمة سلة السوق، وجولة مخزن الأطباق، وقائمة طاولة الشهر، وقائمة مخزون الموسم، وقائمة احتياط الوليمة، وقائمة طاولة السنة. تحديث أسعار المتجر (تحديث أسعار المتجر) يطلب من Apple الأسعار الحالية. لا يحدث خصم إلا بعد اختيار حزمة والتأكيد في ورقة الشراء من Apple. الإصدار الحالي لا يمنح رصيدًا محليًا. لا يُنشأ حساب.
+          </li>
+          <li>
+            <strong>الإعدادات، ثم سياسة الخصوصية (سياسة الخصوصية).</strong>
+            يغادر التطبيق SevenPlates ويعرض https://7plates.github.io/mark_note/p/ في المتصفح. هذه هي وثيقة الخصوصية الوحيدة.
+          </li>
+          <li>
+            <strong>الإعدادات، ثم الشروط (الشروط).</strong>
+            يغادر التطبيق SevenPlates ويعرض https://7plates.github.io/mark_note/t/ في المتصفح. لا توجد صفحة دعم منفصلة.
+          </li>
+          <li>
+            <strong>الإعدادات، ثم مسح البيانات المحلية (مسح البيانات المحلية)، ثم التأكيد.</strong>
+            يحذف هذا الإجراء عناصر التسوق والوجبات والصور والتسجيلات الصوتية والمسودات وملفات PDF من هذا الجهاز. لا يمكن استعادتها من SevenPlates. لا يحذف الإجراء سجل شراء يحتفظ به Apple في App Store.
+          </li>
+        </ol>
+        <h2>التواصل</h2>
+        <p>أسئلة حول هذه السياسة: <span dir="ltr">sevenplates.weekly@gmail.com</span>.</p>
+      </div>
     </main>
+    <script>
+      (function () {
+        var key = "sevenplates-legal-lang";
+        function apply(lang) {
+          if (lang !== "ar") lang = "en";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+          document.title = lang === "ar" ? "سياسة خصوصية SevenPlates" : "SevenPlates Privacy Policy";
+          document.querySelectorAll(".copy").forEach(function (node) {
+            node.hidden = node.getAttribute("data-lang") !== lang;
+          });
+          document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+            button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
+          });
+          try { localStorage.setItem(key, lang); } catch (error) {}
+        }
+        document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            apply(button.getAttribute("data-set-lang"));
+          });
+        });
+        var saved = "en";
+        try { saved = localStorage.getItem(key) || "en"; } catch (error) {}
+        apply(saved);
+      })();
+    </script>
   </body>
 </html>
