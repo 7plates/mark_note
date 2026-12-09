@@ -11,10 +11,34 @@
         color: #24180f;
         font-family: "Iowan Old Style", Palatino, Georgia, serif;
       }
+      html[lang="ar"] body,
+      html[lang="ar"] h1,
+      html[lang="ar"] h2 {
+        font-family: "Geeza Pro", "Noto Naskh Arabic", "SF Arabic", Palatino, Georgia, serif;
+      }
       header {
         padding: 32px 22px 12px;
         background: #24180f;
         color: #f6f1e7;
+      }
+      .lang {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .lang button {
+        border: 1px solid rgba(246, 241, 231, 0.7);
+        background: transparent;
+        color: #f6f1e7;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-family: "Avenir Next", Helvetica, sans-serif;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .lang button[aria-pressed="true"] {
+        background: #f6f1e7;
+        color: #24180f;
       }
       main {
         max-width: 760px;
@@ -35,27 +59,78 @@
       p {
         margin: 0 0 12px;
         font-size: 18px;
-        line-height: 1.65;
+        line-height: 1.75;
       }
       a {
         color: #194ba6;
+      }
+      [hidden] {
+        display: none !important;
       }
     </style>
   </head>
   <body>
     <header>
-      <h1>SevenPlates Terms of Use</h1>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-set-lang="ar" aria-pressed="false">العربية</button>
+      </div>
+      <div class="copy" data-lang="en">
+        <h1>SevenPlates Terms of Use</h1>
+      </div>
+      <div class="copy" data-lang="ar" hidden>
+        <h1>شروط استخدام SevenPlates</h1>
+      </div>
     </header>
     <main>
-      <p>These terms cover SevenPlates, bundle ID com.sevenplates.weekly, on this iPhone. By continuing from the launch screen into Weekly Shopping (مشتريات الأسبوع), you agree to these terms and to the Privacy Policy at https://jmwu.github.io/legal-site/privacy/.</p>
-      <h2>The app on this device</h2>
-      <p>You can keep a weekly shopping list, build a shopping plan, record meals with text, a camera photo, a library photo, and a microphone recording, export a week summary as a PDF, and schedule a local meal reminder. The step-by-step paths, the on-screen words, and where each kind of information stays are written in the Privacy Policy. Those records stay on this device unless you use Share or Save (مشاركة أو حفظ) and choose another destination yourself.</p>
-      <h2>Purchases</h2>
-      <p>The purchase page is reached from Settings, then Buy Points (شراء نقاط), or from Confirm Plan, then Buy Points. It lists Starter Plate List, Four Week Plate List, Market Basket List, Pantry Plate Round, Month Table List, Season Stock List, Feast Reserve List, and Year Table List. A charge happens only after you select a pack and confirm it in Apple's purchase sheet. The current build does not deliver a balance, and plan creation stays unavailable until that delivery exists. Apple handles the payment. These packs are consumable, and the app does not offer a restore action for them.</p>
-      <h2>Your content</h2>
-      <p>You are responsible for the meal names, notes, photos, and audio you save. Keep only content you have rights to store on this device. Erase Local Data (مسح البيانات المحلية) in Settings deletes the local copies. SevenPlates cannot recover them.</p>
-      <h2>Contact</h2>
-      <p>Questions about these terms: sevenplates.weekly@gmail.com.</p>
+      <div class="copy" data-lang="en">
+        <p>These terms cover SevenPlates, bundle ID com.sevenplates.weekly, on this iPhone. By continuing from the launch screen into Weekly Shopping (مشتريات الأسبوع), you agree to these terms and to the Privacy Policy at https://7plates.github.io/mark_note/p/.</p>
+        <h2>The app on this device</h2>
+        <p>You can keep a weekly shopping list, build a shopping plan, record meals with text, a camera photo, a library photo, and a microphone recording, export a week summary as a PDF, and schedule a local meal reminder. The step-by-step paths, the on-screen words, and where each kind of information stays are written in the Privacy Policy. Those records stay on this device unless you use Share or Save (مشاركة أو حفظ) and choose another destination yourself.</p>
+        <h2>Purchases</h2>
+        <p>The purchase page is reached from Settings, then Buy Points (شراء نقاط), or from Confirm Plan, then Buy Points. It lists Starter Plate List, Four Week Plate List, Market Basket List, Pantry Plate Round, Month Table List, Season Stock List, Feast Reserve List, and Year Table List. A charge happens only after you select a pack and confirm it in Apple's purchase sheet. The current build does not deliver a balance, and plan creation stays unavailable until that delivery exists. Apple handles the payment. These packs are consumable, and the app does not offer a restore action for them.</p>
+        <h2>Your content</h2>
+        <p>You are responsible for the meal names, notes, photos, and audio you save. Keep only content you have rights to store on this device. Erase Local Data (مسح البيانات المحلية) in Settings deletes the local copies. SevenPlates cannot recover them.</p>
+        <h2>Contact</h2>
+        <p>Questions about these terms: sevenplates.weekly@gmail.com.</p>
+      </div>
+      <div class="copy" data-lang="ar" hidden>
+        <p>تغطي هذه الشروط <span dir="ltr">SevenPlates</span>، معرّف الحزمة <span dir="ltr">com.sevenplates.weekly</span>، على هذا الـ <span dir="ltr">iPhone</span>. بمتابعة الانتقال من شاشة الإطلاق إلى التسوق الأسبوعي (مشتريات الأسبوع)، فإنك توافق على هذه الشروط وعلى سياسة الخصوصية في <span dir="ltr">https://7plates.github.io/mark_note/p/</span>.</p>
+        <h2>التطبيق على هذا الجهاز</h2>
+        <p>يمكنك الاحتفاظ بقائمة تسوق أسبوعية، وإنشاء خطة تسوق، وتسجيل الوجبات بنص وصورة من الكاميرا وصورة من المكتبة وتسجيل من الميكروفون، وتصدير ملخص الأسبوع كملف PDF، وجدولة تذكير وجبة محلي. المسارات خطوة بخطوة، والكلمات الظاهرة على الشاشة، ومكان بقاء كل نوع من المعلومات، مكتوبة في سياسة الخصوصية. تبقى تلك السجلات على هذا الجهاز إلا إذا استخدمت مشاركة أو حفظ (مشاركة أو حفظ) واخترت وجهة أخرى بنفسك.</p>
+        <h2>المشتريات</h2>
+        <p>تُفتح صفحة الشراء من الإعدادات ثم شراء نقاط (شراء نقاط)، أو من تأكيد الخطة ثم شراء نقاط. تعرض قائمة الأطباق الأولى، وقائمة أربعة أسابيع، وقائمة سلة السوق، وجولة مخزن الأطباق، وقائمة طاولة الشهر، وقائمة مخزون الموسم، وقائمة احتياط الوليمة، وقائمة طاولة السنة. لا يحدث خصم إلا بعد اختيار حزمة وتأكيدها في ورقة الشراء من Apple. الإصدار الحالي لا يسلّم رصيدًا، ويبقى إنشاء الخطة غير متاح إلى أن يوجد ذلك التسليم. تتولى Apple الدفع. هذه الحزم استهلاكية، ولا يوفّر التطبيق إجراء استعادة لها.</p>
+        <h2>محتواك</h2>
+        <p>أنت مسؤول عن أسماء الوجبات والملاحظات والصور والصوت التي تحفظها. احتفظ فقط بالمحتوى الذي تملك حق تخزينه على هذا الجهاز. مسح البيانات المحلية (مسح البيانات المحلية) في الإعدادات يحذف النسخ المحلية. لا يستطيع SevenPlates استعادتها.</p>
+        <h2>التواصل</h2>
+        <p>أسئلة حول هذه الشروط: <span dir="ltr">sevenplates.weekly@gmail.com</span>.</p>
+      </div>
     </main>
+    <script>
+      (function () {
+        var key = "sevenplates-legal-lang";
+        function apply(lang) {
+          if (lang !== "ar") lang = "en";
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+          document.title = lang === "ar" ? "شروط استخدام SevenPlates" : "SevenPlates Terms of Use";
+          document.querySelectorAll(".copy").forEach(function (node) {
+            node.hidden = node.getAttribute("data-lang") !== lang;
+          });
+          document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+            button.setAttribute("aria-pressed", button.getAttribute("data-set-lang") === lang ? "true" : "false");
+          });
+          try { localStorage.setItem(key, lang); } catch (error) {}
+        }
+        document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            apply(button.getAttribute("data-set-lang"));
+          });
+        });
+        var saved = "en";
+        try { saved = localStorage.getItem(key) || "en"; } catch (error) {}
+        apply(saved);
+      })();
+    </script>
   </body>
 </html>
